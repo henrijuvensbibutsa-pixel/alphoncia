@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Univers pour Alpha ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'Pacifico', cursive;
+            color: white;
+        }
+
+        /* Message */
+        .message {
+            text-align: center;
+            z-index: 10;
+            text-shadow: 0 0 20px #ff7eb3;
+            animation: float 3s ease-in-out infinite;
+        }
+        h1 { font-size: 2.5em; margin: 0; }
+        h2 { font-size: 1.5em; color: #ff7eb3; }
+
+        /* L'Univers (Système Solaire) */
+        .universe {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Le Soleil (Au centre) */
+        .sun {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ff0, #f90);
+            border-radius: 50%;
+            box-shadow: 0 0 60px #f90;
+            z-index: 5;
+        }
+
+        /* Orbite Terrestre */
+        .earth-orbit {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        /* La Terre */
+        .earth {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #2b82c9, #000);
+            border-radius: 50%;
+            box-shadow: inset -5px -5px 10px #000;
+        }
+
+        /* Orbite Lunaire (autour de la Terre) */
+        .moon-orbit {
+            position: absolute;
+            top: -15px;
+            right: -35px;
+            width: 70px;
+            height: 70px;
+            animation: rotate 4s linear infinite;
+        }
+
+        /* La Lune */
+        .moon {
+            width: 12px;
+            height: 12px;
+            background: #ddd;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        /* Le Coeur Pulsant */
+        .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff4d4d;
+            transform: rotate(-45deg);
+            top: 10px;
+            left: 10px;
+            animation: pulse 1s infinite;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: #ff4d4d;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart::before { top: -15px; left: 0; }
+        .heart::after { left: 15px; top: 0; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(-45deg); }
+            50% { transform: scale(1.2) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message">
+        <h1>Joyeux Saint-Valentin</h1>
+        <h2>Je t'aime Alpha ❤️</h2>
+    </div>
+
+    <div class="universe">
+        <div class="sun"></div>
+        
+        <div class="earth-orbit">
+            <div class="earth">
+                <div class="moon-orbit">
+                    <div class="moon"></div>
+                </div>
+                <div class="heart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        for (let i = 0; i < 150; i++) {
+            let star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.background = 'white';
+            star.style.borderRadius = '50%';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.opacity = Math.random();
+            document.body.appendChild(star);
+        }
+    </script>
+</body>
+</html>
